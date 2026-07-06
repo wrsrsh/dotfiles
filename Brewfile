@@ -1,0 +1,16 @@
+tap "nikitabobko/tap"
+
+brew "borders"
+brew "bun"
+brew "eza"
+brew "fish"
+brew "fnm"
+brew "fzf"
+brew "lazygit"
+brew "neovim"
+brew "starship"
+brew "tmux"
+brew "zoxide"
+
+cask "nikitabobko/tap/aerospace"
+cask "wezterm"

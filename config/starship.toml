@@ -1,0 +1,48 @@
+add_newline = true
+command_timeout = 1000
+
+format = """
+$directory$git_branch$git_status$nodejs$package$python$cmd_duration
+$character"""
+
+palette = "waris"
+
+[palettes.waris]
+blue = "#7dd3fc"
+green = "#a7f3d0"
+red = "#fca5a5"
+yellow = "#fde68a"
+text = "#e5e7eb"
+muted = "#94a3b8"
+
+[character]
+success_symbol = "[->](bold green)"
+error_symbol = "[->](bold red)"
+
+[directory]
+style = "bold blue"
+truncation_length = 3
+truncate_to_repo = false
+
+[git_branch]
+format = "[$symbol$branch]($style) "
+style = "yellow"
+symbol = "git:"
+
+[git_status]
+format = "[$all_status$ahead_behind]($style) "
+style = "red"
+
+[nodejs]
+format = "[node $version](green) "
+
+[package]
+format = "[pkg $version](muted) "
+
+[python]
+format = "[py $version]($style) "
+style = "green"
+
+[cmd_duration]
+format = "[$duration](muted) "
+min_time = 750

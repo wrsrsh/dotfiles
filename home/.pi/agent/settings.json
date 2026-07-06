@@ -1,0 +1,9 @@
+{
+  "lastChangelogVersion": "0.80.2",
+  "theme": "dark",
+  "defaultProvider": "openai",
+  "defaultModel": "gpt-5.5",
+  "defaultThinkingLevel": "high",
+  "enableSkillCommands": false,
+  "autocompleteMaxVisible": 7
+}
