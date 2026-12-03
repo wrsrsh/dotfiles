@@ -371,17 +371,20 @@ setup_node_stack() {
 
   [ "$node_choice" = "skip" ] && return 0
 
-  # Node 25+ no longer bundles corepack; enable it below only when present.
+  # Node 25+ no longer bundles corepack, so only use the copy that ships
+  # with the selected Node; otherwise install pnpm with that Node's npm.
   fnm install "$node_choice"
   fnm default "$node_choice"
   eval "$(fnm env --shell bash)"
   fnm use "$node_choice"
 
-  if command -v corepack >/dev/null 2>&1; then
-    corepack enable
-    corepack prepare pnpm@latest --activate
+  local node_bin
+  node_bin="$(dirname "$(command -v node)")"
+  if [ -x "$node_bin/corepack" ]; then
+    "$node_bin/corepack" enable
+    "$node_bin/corepack" prepare pnpm@latest --activate
   else
-    npm install -g pnpm
+    "$node_bin/npm" install -g pnpm
   fi
 
   command -v bun >/dev/null 2>&1 || warn "bun was not found after package installation."
