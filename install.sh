@@ -3,7 +3,7 @@ set -euo pipefail
 
 APP_NAME="Waris dotfiles"
 INSTALL_ROOT="${DOTFILES_INSTALL_ROOT:-$HOME/.local/share/waris-dotfiles}"
-DEFAULT_NODE_VERSION="${DOTFILES_NODE_VERSION:-22}"
+DEFAULT_NODE_VERSION="${DOTFILES_NODE_VERSION:-26}"
 
 if [ -t 1 ]; then
   BOLD="$(printf '\033[1m')"
@@ -371,7 +371,8 @@ setup_node_stack() {
 
   [ "$node_choice" = "skip" ] && return 0
 
-  fnm install "$node_choice" --corepack-enabled
+  # Node 25+ no longer bundles corepack; enable it below only when present.
+  fnm install "$node_choice"
   fnm default "$node_choice"
   eval "$(fnm env --shell bash)"
   fnm use "$node_choice"
